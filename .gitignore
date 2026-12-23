@@ -17,3 +17,6 @@ keystore.properties
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Local release staging
+/dist/

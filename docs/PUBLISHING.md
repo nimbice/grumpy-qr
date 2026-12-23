@@ -1,5 +1,7 @@
 # Publishing plan: GitHub and Google Play
 
+> **Status, 2026-12-21: Google Play is parked.** The app was created in Play Console and its listing filled in, but nothing was uploaded: the 12-testers-for-14-days rule (section 3.6) is not practical for a solo project. Releases go out on GitHub only. Section 3 and [PLAY_CONSOLE.md](PLAY_CONSOLE.md) are kept in case that changes; section 4 (F-Droid and IzzyOnDroid) is now the main route to more users.
+
 The checklist for getting Grumpy QR from this folder to a public GitHub repo and a live Play Store listing. Policy facts were checked on **2026-10-04**. Play rules change, so re-check anything marked ⚠️ before you rely on it.
 
 **Ready to submit?** The field-by-field Play Console values are in [PLAY_CONSOLE.md](PLAY_CONSOLE.md).
@@ -25,7 +27,8 @@ The checklist for getting Grumpy QR from this folder to a public GitHub repo and
 
 - [ ] **App ID: `io.github.nimbice.grumpyqr`.** Once the first build is uploaded to Play, this can never change. If you rename the app, change `applicationId` in [`app/build.gradle.kts`](../app/build.gradle.kts) *before* the first upload. The Kotlin `namespace` can stay as it is.
 - [ ] **Name: "Grumpy QR Reader"** ("Grumpy QR" on the home screen). Do a quick trademark search ([USPTO](https://tmsearch.uspto.gov/), [EUIPO](https://euipo.europa.eu/eSearch/)) for software or app uses. A web search on 2026-10-04 found no QR app with this name.
-- [x] **Signing key.** Created on 2026-10-04 at `%USERPROFILE%\.keys\grumpy-qr-release.jks` (alias `grumpyqr`). Its password is in the git-ignored `keystore.properties`. Certificate SHA-256: `20:01:7B:DF:BC:94:2A:4D:61:95:76:41:61:BF:C5:7B:74:45:E1:7B:8C:98:16:90:CD:A9:23:CF:59:B3:69:66`.
+- [x] **Signing key.** Created on 2026-10-17 at `~/.keys/grumpy-qr-release.jks` (alias `grumpyqr`, RSA 4096, valid to 2054). Its password is in the git-ignored `keystore.properties`. Certificate SHA-256: `DC:C4:73:77:DC:2D:12:1F:BF:A5:7A:0B:E4:72:6B:4C:86:3D:C6:B5:4E:5F:E1:83:8E:9F:8D:AB:9B:11:93:0D`.
+  This replaces the 2026-10-04 key, which was left behind on the old Windows PC and is retired. Releases 1.0.0 to 1.0.3 carry the old signature, so they can't update in place to 1.0.4 or later; the README says to uninstall first.
   - [ ] **Back up both files to two places** (for example your password manager plus a USB stick). Losing the key means you can never ship another update to people who installed from GitHub.
 
 ### Signing: one key you control, used everywhere (recommended)
@@ -56,7 +59,7 @@ For local signed builds, create `keystore.properties` in the project root (also 
 
 ### Making a release (by hand)
 
-There's no CI, so releases are built and checked on your PC. Set up `keystore.properties` first (format in the README).
+There's no CI, so releases are built and checked on your PC. Set up `keystore.properties` first (format in the README). This PC needs JDK 21 (installed with `mise`, which also sets `ANDROID_HOME`) and the Android SDK at `~/Android/Sdk` (pointed to by the git-ignored `local.properties`).
 
 ```bash
 ./gradlew testDebugUnitTest lintDebug assembleRelease bundleRelease
@@ -76,8 +79,8 @@ Ready-made workflows are parked in [`.github/disabled-workflows/`](../.github/di
 1. Give the GitHub CLI permission to push workflow files: `gh auth refresh -h github.com -s workflow`
 2. Move both files into `.github/workflows/`, then commit and push.
 3. For `release.yml`, add the signing secrets:
-   ```powershell
-   [Convert]::ToBase64String([IO.File]::ReadAllBytes("grumpy-qr-release.jks")) | gh secret set GRUMPY_KEYSTORE_BASE64
+   ```bash
+   base64 -w0 ~/.keys/grumpy-qr-release.jks | gh secret set GRUMPY_KEYSTORE_BASE64
    gh secret set GRUMPY_KEYSTORE_PASSWORD
    gh secret set GRUMPY_KEY_ALIAS --body grumpyqr
    gh secret set GRUMPY_KEY_PASSWORD

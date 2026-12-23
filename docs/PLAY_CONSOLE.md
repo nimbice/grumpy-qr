@@ -1,5 +1,7 @@
 # Google Play Console: copy-paste kit
 
+> **Parked on 2026-12-21.** Sections 1 to 3 were completed in Console; section 4 onward was never done and no bundle was uploaded. See the status note in [PUBLISHING.md](PUBLISHING.md).
+
 Every value to enter in Play Console, in the order Console asks for it. The rules behind these answers are in [PUBLISHING.md](PUBLISHING.md).
 
 ## 0. Only you can do these
@@ -55,13 +57,13 @@ No permission declaration forms apply: the camera needs none, and the app uses t
 
 1. Create a **closed testing** track and choose countries (all is fine).
 2. **Create release.** Under app signing, choose **Use a different app signing key → Export and upload a key from Java keystore**. Download `pepk.jar` and the encryption key Console offers, then run (from the folder you downloaded them to):
-   ```powershell
-   java -jar pepk.jar --keystore="$env:USERPROFILE\.keys\grumpy-qr-release.jks" --alias=grumpyqr --output=grumpy-qr-signing-key.zip --include-cert --rsa-aes-encryption --encryption-key-path=encryption_public_key.pem
+   ```bash
+   java -jar pepk.jar --keystore=$HOME/.keys/grumpy-qr-release.jks --alias=grumpyqr --output=grumpy-qr-signing-key.zip --include-cert --rsa-aes-encryption --encryption-key-path=encryption_public_key.pem
    ```
    It asks for the keystore and key password. Both are `storePassword` in `keystore.properties`. Upload `grumpy-qr-signing-key.zip`.
    This keeps the Play version and the GitHub APK on the same signature, so people can switch between them.
 3. Upload the bundle: `app/build/outputs/bundle/release/app-release.aab` (build it with `./gradlew bundleRelease`).
-4. Release name: `1.0.2 (3)`. Release notes: contents of [`changelogs/3.txt`](../fastlane/metadata/android/en-US/changelogs/3.txt).
+4. Release name: `1.0.4 (5)`. Release notes: contents of [`changelogs/5.txt`](../fastlane/metadata/android/en-US/changelogs/5.txt).
 5. **Testers:** add at least **12** people by email (or a Google Group). Share the opt-in link with them. They must opt in and keep the app installed for **14 days in a row**.
 
 ## 5. Production

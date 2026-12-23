@@ -1,0 +1,1 @@
+Updated scanning engine and Android libraries. This version is signed with a new key, so if you installed 1.0.3 or earlier, uninstall it once before installing this one. After that, updates install normally again.

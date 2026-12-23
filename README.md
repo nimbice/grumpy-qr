@@ -59,14 +59,14 @@ aapt2 dump permissions grumpy-qr.apk
 ## Get it
 
 - **Download:** [grumpy-qr.apk](https://github.com/nimbice/grumpy-qr/releases/latest/download/grumpy-qr.apk) (Android 8.0 or newer). Open it on your phone to install. The first time, Android asks you to allow installs from your browser or file manager. Older versions and SHA-256 checksums are on the [releases page](https://github.com/nimbice/grumpy-qr/releases).
-- **Verify it (optional):** every APK is signed with the same key. Its certificate SHA-256 fingerprint is
-  `20:01:7B:DF:BC:94:2A:4D:61:95:76:41:61:BF:C5:7B:74:45:E1:7B:8C:98:16:90:CD:A9:23:CF:59:B3:69:66`.
-  Check it with `apksigner verify --print-certs grumpy-qr.apk` or the [AppVerifier](https://github.com/soupslurpr/AppVerifier) app.
-- **Google Play:** coming soon.
+- **Verify it (optional):** every APK from v1.0.4 on is signed with the same key. Its certificate SHA-256 fingerprint is
+  `DC:C4:73:77:DC:2D:12:1F:BF:A5:7A:0B:E4:72:6B:4C:86:3D:C6:B5:4E:5F:E1:83:8E:9F:8D:AB:9B:11:93:0D`.
+  Versions 1.0.0 to 1.0.3 used a different key, so if you have one of those, uninstall it before installing a newer version. Check it with `apksigner verify --print-certs grumpy-qr.apk` or the [AppVerifier](https://github.com/soupslurpr/AppVerifier) app.
+- **Google Play:** not planned. Play requires new personal developer accounts to recruit 12 testers for 14 days before an app can be published, which is out of reach for a one-person project. GitHub is the home of Grumpy QR.
 
 ## Build it yourself
 
-You need JDK 17 or newer (21 recommended) and the Android SDK with platform 37 (Android Studio installs both).
+You need JDK 17 or newer (21 recommended) and the Android SDK with platform 37.2 (Android Studio installs both).
 
 ```bash
 ./gradlew assembleDebug              # app/build/outputs/apk/debug/

@@ -18,15 +18,17 @@ fun signingValue(property: String, env: String): String? =
 
 android {
     namespace = "io.github.nimbice.grumpyqr"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         // The Play Store package name. It can never change after the first upload.
         applicationId = "io.github.nimbice.grumpyqr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     signingConfigs {
